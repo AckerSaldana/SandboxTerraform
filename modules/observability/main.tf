@@ -23,7 +23,7 @@ resource "google_project_iam_member" "sink_writer" {
 
 # Logs de acceso a datos solo en los servicios que guardan datos o modelos.
 resource "google_folder_iam_audit_config" "data_access" {
-  for_each = var.data_access_folder == null ? toset([]) : toset(var.data_access_services)
+  for_each = toset(var.data_access_services)
   folder   = var.data_access_folder
   service  = each.key
 
