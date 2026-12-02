@@ -12,8 +12,8 @@ resource "google_project" "this" {
   deletion_policy     = var.deletion_policy
 
   lifecycle {
-      ignore_changes = [billing_account]
-    }
+    ignore_changes = [billing_account]
+  }
 }
 
 resource "google_project_service" "this" {
