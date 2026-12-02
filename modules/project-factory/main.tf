@@ -10,6 +10,10 @@ resource "google_project" "this" {
   labels              = var.labels
   auto_create_network = false
   deletion_policy     = var.deletion_policy
+
+  lifecycle {
+      ignore_changes = [billing_account]
+    }
 }
 
 resource "google_project_service" "this" {
