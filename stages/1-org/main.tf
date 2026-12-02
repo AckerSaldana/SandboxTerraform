@@ -247,7 +247,14 @@ module "observability" {
 # sobre los datos de los equipos. Los pide con justificacion, los aprueba
 # el dueno de los datos y duran como maximo una hora.
 # ---------------------------------------------------------------------
+variable "enable_pam" {
+  description = "Crea el acceso temporal. Requiere PAM activo en la organizacion."
+  type        = bool
+  default     = false
+}
+
 resource "google_privileged_access_manager_entitlement" "datos" {
+  count                = var.enable_pam ? 1 : 0
   entitlement_id       = "plataforma-lectura-datos"
   location             = "global"
   parent               = local.sandbox
