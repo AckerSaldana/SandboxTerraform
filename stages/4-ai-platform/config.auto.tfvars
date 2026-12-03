@@ -16,3 +16,6 @@ cost_guard_dry_run = true
 # Piloto RAG. El indice desplegado tiene costo fijo por nodo.
 enable_vector_search = false
 deploy_vector_index  = false
+
+# Cuenta de prueba: sin GPU. Quitar esta linea con una cuenta de pago.
+gpu_node_pools = {}
