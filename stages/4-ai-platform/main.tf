@@ -140,11 +140,15 @@ resource "google_project_service_identity" "dlp" {
 data "google_storage_project_service_account" "gcs" {
   for_each = { platform = local.platform, data = local.data }
   project  = each.value
+
+  depends_on = [module.ai_platform, module.ai_data]
 }
 
 data "google_bigquery_default_service_account" "bq" {
   for_each = { platform = local.platform, data = local.data }
   project  = each.value
+
+  depends_on = [module.ai_platform, module.ai_data]
 }
 
 locals {
