@@ -17,6 +17,8 @@ resource "google_container_cluster" "this" {
   node_config {
     service_account   = var.node_service_account
     boot_disk_kms_key = var.kms_key
+    disk_size_gb      = 50
+    disk_type         = "pd-standard"
   }
 
   ip_allocation_policy {
@@ -74,7 +76,9 @@ resource "google_container_node_pool" "system" {
   }
 
   node_config {
-    machine_type          = "e2-standard-4"
+    machine_type          = "e2-standard-2"
+    disk_size_gb          = 50
+    disk_type             = "pd-standard"
     service_account       = var.node_service_account
     boot_disk_kms_key     = var.kms_key
     resource_labels       = var.labels
