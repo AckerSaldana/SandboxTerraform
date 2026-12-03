@@ -34,7 +34,7 @@ output "cost_views" {
 
 output "gke_cluster" {
   description = "Cluster compartido de GPU"
-  value       = module.gke.cluster_name
+  value       = one(module.gke[*].cluster_name)
 }
 
 output "model_armor_template" {
