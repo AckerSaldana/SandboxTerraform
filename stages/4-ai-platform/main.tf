@@ -260,7 +260,15 @@ resource "google_compute_subnetwork_iam_member" "gke" {
   member     = each.value
 }
 
+variable "enable_gke" {
+  description = "Crea el cluster de GPU. Requiere abrir el firewall al plano de control y cuota de GPU."
+  type        = bool
+  default     = false
+}
+
 module "gke" {
+  count = var.enable_gke ? 1 : 0
+
   source               = "../../modules/gke-gpu"
   name                 = "${var.prefix}-aisbx-gpu"
   project_id           = local.platform
@@ -289,7 +297,7 @@ module "tpu" {
   source               = "../../modules/tpu"
   project_id           = local.platform
   region               = var.region
-  cluster_name         = module.gke.cluster_name
+  cluster_name         = one(module.gke[*].cluster_name)
   zones                = var.tpu_zones
   kms_key              = local.keys["compute"]
   node_service_account = google_service_account.gke_nodes.email
