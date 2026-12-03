@@ -176,8 +176,7 @@ resource "google_billing_budget" "this" {
 
   amount {
     specified_amount {
-      currency_code = "USD"
-      units         = tostring(local.team.monthly_budget_usd)
+      units = tostring(local.team.monthly_budget_usd)
     }
   }
 
