@@ -23,9 +23,9 @@ variable "allowed_models" {
   description = "Modelos permitidos, formato publishers/<editor>/models/<modelo>:<predict|deploy|tune>. Ajustar a los modelos vigentes"
   type        = list(string)
   default = [
-    "publishers/google/models/gemini-2.5-pro:predict",
-    "publishers/google/models/gemini-2.5-flash:predict",
-    "publishers/google/models/gemini-2.5-flash:tune",
+    "publishers/google/models/gemini-3.8-flash:predict",
+    "publishers/google/models/gemini-3.5-flash-lite:predict",
+    "publishers/google/models/gemini-3.5-flash:tune",
     "publishers/google/models/text-embedding-005:predict",
     "publishers/meta/models/llama3:deploy",
     "publishers/hf-google/models/gemma-2b:deploy",
