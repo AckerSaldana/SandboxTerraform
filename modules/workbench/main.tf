@@ -51,4 +51,8 @@ resource "google_workbench_instance" "this" {
       enable_integrity_monitoring = true
     }
   }
+
+  lifecycle {
+    ignore_changes = [gce_setup[0].metadata]
+  }
 }
