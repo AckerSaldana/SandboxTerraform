@@ -330,8 +330,16 @@ module "ai_guardrails" {
   depends_on = [google_kms_crypto_key_iam_member.agents]
 }
 
+variable "enable_private_endpoint" {
+  description = "Crea el endpoint privado. Requiere cuota de CMEK en Vertex AI."
+  type        = bool
+  default     = false
+}
+
 # Endpoint privado para modelos abiertos, por Private Service Connect
 module "vertex_endpoints" {
+  count = var.enable_private_endpoint ? 1 : 0
+
   source             = "../../modules/vertex-endpoints"
   endpoint_id        = "1001"
   display_name       = "${var.prefix}-aisbx-modelos-abiertos"
