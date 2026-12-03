@@ -29,12 +29,24 @@ locals {
 # Llaves: modulo clasico con una llave por servicio. Se descarto Autokey
 # porque sus KeyHandle no se pueden borrar y rompen el despliegue desde cero.
 # ---------------------------------------------------------------------
+data "google_bigquery_default_service_account" "logging" {
+  project = local.logging
+}
+
 module "kms" {
   source       = "../../modules/kms"
   project_id   = local.security
   location     = var.region
   keyring_name = "${var.prefix}-aisbx"
   keys         = ["storage", "bigquery", "vertex", "compute", "artifacts", "pubsub"]
+
+  # El dataset de violaciones vive en logging y se cifra con la llave bigquery
+  encrypters = {
+    bq_logging = {
+      key    = "bigquery"
+      member = "serviceAccount:${data.google_bigquery_default_service_account.logging.email}"
+    }
+  }
 }
 
 # Las politicas solo aplican a recursos nuevos. Por eso se activan aqui,
@@ -98,4 +110,7 @@ module "vpc_sc" {
   logging_project          = local.logging
   location                 = var.region
   labels                   = local.org.labels
+  kms_key                  = "projects/${local.security}/locations/${var.region}/keyRings/${var.prefix}-aisbx/cryptoKeys/bigquery"
+
+  depends_on = [module.kms]
 }
