@@ -81,13 +81,15 @@ Llamadas a Gemini:
 from google import genai
 from google.genai import types
 
-client = genai.Client(vertexai=True, project="<proyecto>", location="us-central1")
+client = genai.Client(vertexai=True, project="<proyecto>", location="global")
 client.models.generate_content(
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     contents="...",
     config=types.GenerateContentConfig(labels={"experimento": "resumen-contratos-v2"}),
 )
 ```
+
+El modelo debe estar en la lista permitida (`allowed_models` en `stages/4-ai-platform/variables.tf`); uno que no este en la lista es rechazado por la politica de la organizacion. El ejemplo usa el modelo y la ubicacion con que se probo la plataforma.
 
 Trabajos de entrenamiento y endpoints: usar el parametro `labels` del recurso con la misma clave.
 
